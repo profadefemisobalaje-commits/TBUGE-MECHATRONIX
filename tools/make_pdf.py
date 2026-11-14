@@ -69,8 +69,10 @@ S_H3 = style("h3", fontName="Times-Italic", fontSize=11, leading=14, spaceBefore
 S_PRE = style("pre", fontName="Courier", fontSize=8.4, leading=11.2,
              leftIndent=14, spaceBefore=0, spaceAfter=0, textColor=colors.HexColor("#1a1a1a"))
 S_QUOTE = style("quote", fontSize=9.5, leading=13.4, leftIndent=16, rightIndent=12,
-                alignment=TA_JUSTIFY, textColor=colors.HexColor("#222222"),
+                firstLineIndent=0, alignment=TA_JUSTIFY, textColor=colors.HexColor("#222222"),
                 spaceBefore=8, spaceAfter=8)
+S_QL = style("ql", parent=S_QUOTE, spaceBefore=0, spaceAfter=0, alignment=TA_LEFT,
+             firstLineIndent=0)
 S_TOC_H = style("toc_h", fontName="Times-Bold", fontSize=17, leading=22,
                 alignment=TA_CENTER, spaceAfter=20)
 S_TABLE = style("table", fontSize=8.5, leading=11, alignment=TA_LEFT,
@@ -103,6 +105,16 @@ S_PARTTITLE = style("parttitle", fontName="Times-Bold", fontSize=23, leading=28,
 
 UNICODE_FIX = {"\u2212": "-", "\u03c0": "pi", "\u2264": "<=", "\u2265": ">=",
                "\u2248": "~", "\u00d7": "x", "\u00b7": ".", "\u2011": "-"}
+
+
+def quote_block(lines) -> list:
+    """Display lines set off from the body, each on its own line."""
+    if isinstance(lines, str):
+        lines = [lines]
+    out = [Spacer(1, 5)]
+    out += [Paragraph(safe(l), S_QL) for l in lines]
+    out += [Spacer(1, 5)]
+    return out
 
 
 def safe(text: str) -> str:
@@ -262,7 +274,9 @@ class BookTable(Table):
             return parts
         head, tail = parts
         rows = len(getattr(head, "_cellvalues", []) or [])
-        if tail and rows < 3 and len(self._cellvalues) <= 12:
+        rest = len(getattr(tail, "_cellvalues", []) or []) if tail else 0
+        total = len(self._cellvalues)
+        if tail and total <= 12 and (rows < 3 or rest < 3):
             return []
         return parts
 
@@ -347,7 +361,7 @@ def parse_markdown(text: str):
             quote = []
             while i < len(lines) and lines[i].strip().startswith(">"):
                 quote.append(lines[i].strip().lstrip(">").strip()); i += 1
-            blocks.append(("quote", " ".join(x for x in quote if x))); continue
+            blocks.append(("quote", [x for x in quote if x])); continue
         m = re.match(r"^(\d+)\.\s+(.*)$", line)
         if m:
             num, first = m.group(1), m.group(2)
@@ -580,7 +594,7 @@ def build(volume_dir: Path):
                 story += [Paragraph(safe(payload), S_BODY if first else S_BODY_IND)]
                 first = False
             elif kind == "quote":
-                story += [Paragraph(safe(payload), S_QUOTE)]
+                story += quote_block(payload)
             elif kind == "bullet":
                 story += [Paragraph(safe(payload), S_BULLET, bulletText="\u2022")]
 
@@ -630,7 +644,7 @@ def build(volume_dir: Path):
                 story += [Paragraph(safe(payload), S_BODY if first_body else S_BODY_IND)]
                 first_body = False
             elif kind2 == "quote":
-                story += [Spacer(1, 2), Paragraph(safe(payload), S_QUOTE)]
+                story += quote_block(payload)
             elif kind2 == "pre":
                 story += [Spacer(1, 4), Preformatted(payload, S_PRE), Spacer(1, 6)]
             elif kind2 == "bullet":
