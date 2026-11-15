@@ -46,8 +46,8 @@ python3 tools/booktool.py build             # stitch the whole book into one Mar
 | Courses outlined | 48 / 48 |
 | Chapters outlined | 480 / 480 |
 | Courses written | 6 / 48 — Introduction to Artificial Intelligence; Robotics Fundamentals; Machine Learning; Computer Vision; Natural Language Processing; Control Systems |
-| Volumes published as PDF | 7 / 48 — Volume One (86 pages), Volume Two (84 pages), Volume Three (81 pages), Volume Four (86 pages), Volume Five (85 pages), Volume Six (81 pages), Volume Seven (80 pages) |
-| Words written | 149,000 |
+| Volumes published as PDF | 8 / 48 — Volume One (86 pages), Volume Two (84 pages), Volume Three (81 pages), Volume Four (86 pages), Volume Five (85 pages), Volume Six (81 pages), Volume Seven (80 pages), Volume Eight (82 pages) |
+| Words written | 169,000 |
 | Book written | about 12.5% |
 
 Course 1 is the **pilot**: it is complete, it passes the word-count gate, and it sets the voice and the shape that the other 47 courses follow. The remaining courses are written one folder at a time, in syllabus order, using `book/02-how-to-write-this-book.md`.
@@ -63,6 +63,7 @@ Course 1 is the **pilot**: it is complete, it passes the word-count gate, and it
 | V | Natural Language Processing | 85 | 20,200 | `book/volumes/volume-05/out/AI-and-Robotics-Volume-5-Natural-Language-Processing.pdf` |
 | VI | Control Systems | 81 | 20,200 | `book/volumes/volume-06/out/AI-and-Robotics-Volume-6-Control-Systems.pdf` |
 | VII | Data Structures and Algorithms | 80 | 20,150 | `book/volumes/volume-07/out/AI-and-Robotics-Volume-7-Data-Structures-and-Algorithms.pdf` |
+| VIII | Digital Signal Processing | 82 | 20,160 | `book/volumes/volume-08/out/AI-and-Robotics-Volume-8-Digital-Signal-Processing.pdf` |
 
 Each volume is written as continuous book prose (not a templated chapter grid) and typeset to 6 × 9 inches with running heads, contents, part dividers, glossary and sources.
 
@@ -77,6 +78,7 @@ python3 tools/make_pdf.py book/volumes/volume-04
 python3 tools/make_pdf.py book/volumes/volume-05
 python3 tools/make_pdf.py book/volumes/volume-06
 python3 tools/make_pdf.py book/volumes/volume-07
+python3 tools/make_pdf.py book/volumes/volume-08
 ```
 
 ## Writing order

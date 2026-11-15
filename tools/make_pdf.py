@@ -276,7 +276,7 @@ class BookTable(Table):
         rows = len(getattr(head, "_cellvalues", []) or [])
         rest = len(getattr(tail, "_cellvalues", []) or []) if tail else 0
         total = len(self._cellvalues)
-        if tail and total <= 12 and (rows < 3 or rest < 3):
+        if tail and total <= 12 and (rows < 3 or rest < 4):
             return []
         return parts
 
